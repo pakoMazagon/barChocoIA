@@ -28,14 +28,14 @@ Tenemos 4 proyectos:
      Host: localhost Port: 5432 Database: auth userDB
   - tarda un poquito a ser la 1º vez, muy rapido las siguientes (reintentar el resource-server en caso de error la 1º vez)
 2. como está vacio tenemos que ejecutar scripts de liquibase en el siguiente orden:
-	2.1. Auth:
-		 - ubicacion: {{raiz_donde_este}}\auth\src\main\resources\docker
-	     - ojo con el archivo de properties (Debe coincidir con la bbdd)
-		 - docker compose -f docker-compose.liquibase.yml --env-file ./.env.local up
-	2.2. Resource:
-		 - ubicacion: {{raiz_donde_este}}\resource-server\src\main\resources\docker
-	     - ojo con el archivo de properties (Debe coincidir con la bbdd)
-		 - docker compose -f docker-compose.liquibase.yml --env-file ./.env.local up
+  - Auth:
+    - ubicacion: {{raiz_donde_este}}\auth\src\main\resources\docker
+    - ojo con el archivo de properties (Debe coincidir con la bbdd)
+    - docker compose -f docker-compose.liquibase.yml --env-file ./.env.local up
+  - Resource:
+    - ubicacion: {{raiz_donde_este}}\resource-server\src\main\resources\docker
+    - ojo con el archivo de properties (Debe coincidir con la bbdd)
+    - docker compose -f docker-compose.liquibase.yml --env-file ./.env.local up
 
 - Hasta aqui ya tendria todo lo necesario, tan solo falta crear los usuarios. Para eso no tenemos interaz grafica, sino postman:
 3. Crear cliente (Bar) POST:
